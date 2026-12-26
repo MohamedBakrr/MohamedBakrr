@@ -1,37 +1,35 @@
-name: Generate Snake Animation
+name: Generate contribution snake
 
 on:
   schedule:
-    - cron: "0 */12 * * *" # يعمل كل 12 ساعة
-  workflow_dispatch:      # يسمح بتشغيله يدوياً
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
   push:
     branches:
-      - main              # يعمل عند الدفع لفرع main
+      - main
+
+permissions:
+  contents: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    permissions:          # ضروري جداً لإعطاء صلاحية الكتابة للمستودع
-      contents: write
-    
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
-      
-      - name: Generate snake animation
+        uses: actions/checkout@v4
+
+      - name: Generate contribution snake
         uses: Platane/snk@v3
         with:
-          github_user_name: MoBMoCaffeine
+          github_user_name: MohamedBakrr
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      
-      - name: Push snake animation to output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+
+      - name: Publish generated SVGs
+        uses: crazy-max/ghaction-github-pages@v4
         with:
-          target_branch: output # سيتم إنشاء فرع جديد بهذا الاسم
+          target_branch: output
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
