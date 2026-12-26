@@ -10,7 +10,7 @@
 
 I build across the stack — from thoughtful React interfaces to reliable Node.js APIs, databases, and developer tools.
 
-[Portfolio](https://mohamedbakr.vercel.app) · [GitHub](https://github.com/MohamedBakrr) · [LinkedIn](https://www.linkedin.com/in/mohamed-bakr-6641b1376) · [Email](mailto:bakrm1921@gmail.com)
+[Portfolio](https://mohamedbakr.vercel.app) · [GitHub](https://github.com/MohamedBakrr) · [LinkedIn](https://www.linkedin.com/in/mohamedbakrr) · [Email](mailto:mohamed.b.dakrony@gmail.com)
 
 ![Profile views](https://komarev.com/ghpvc/?username=MohamedBakrr&label=PROFILE%20VIEWS&color=00cc00&style=flat)
 
