@@ -30,7 +30,7 @@ I'm a full-stack developer and Computer Science student at **South Valley Univer
 
 ## Selected work
 
-A selection of projects spanning web applications, developer tools, desktop software, and programming foundations.
+A selection of public projects spanning web applications, developer tools, desktop software, and programming foundations.
 
 | Project | What it does | Stack |
 | --- | --- | --- |
@@ -40,7 +40,6 @@ A selection of projects spanning web applications, developer tools, desktop soft
 | [Ghost Sound](https://github.com/MohamedBakrr/Ghost_Sound) | An audio-encoding experiment for representing image and text data through sound. | C++ · OpenCV |
 | [Audio Decoder](https://github.com/MohamedBakrr/Audio_Decoder) | A companion project exploring recovery of image and text data from encoded audio. | C++ · OpenCV |
 | [Handmade Vector](https://github.com/MohamedBakrr/handMadeVector) | An STL-style vector implementation exploring templates and memory management. | C++ |
-| [Task Harmony](https://github.com/MohamedBakrr/task-harmony) | A responsive task manager with dark mode and client-side state management. | React · Neon |
 | [Responsive Delivery Website](https://github.com/MohamedBakrr/Responsive_Delivery_website) | A mobile-first food delivery frontend. | HTML · CSS · JavaScript |
 | [Storify](https://github.com/MohamedBakrr/storify) | A desktop inventory tool with product management and invoice generation. | Python · Tkinter · JSON |
 | [Node.js Backend Platform](https://github.com/MohamedBakrr/NODEJS) | A modular backend with REST endpoints, authentication, role-based access, and WebSocket support. | Node.js · Express · MongoDB |
@@ -74,7 +73,6 @@ A selection of projects spanning web applications, developer tools, desktop soft
 ![Python](https://img.shields.io/badge/Python-181818?style=flat&logo=python&logoColor=3776AB)
 ![Data Structures](https://img.shields.io/badge/Data_Structures-181818?style=flat&logo=thealgorithms&logoColor=00CC00)
 ![Algorithms](https://img.shields.io/badge/Algorithms-181818?style=flat&logo=leetcode&logoColor=FFA116)
-![OOP](https://img.shields.io/badge/OOP-181818?style=flat&logo=はてな&logoColor=FFFFFF)
 
 **Tools & workflow**
 
