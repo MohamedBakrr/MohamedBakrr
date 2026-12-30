@@ -11,6 +11,9 @@ const config = JSON.parse(readFileSync(join(here, "config.json"), "utf8"));
 const data = existsSync(join(here, "data.json"))
   ? JSON.parse(readFileSync(join(here, "data.json"), "utf8"))
   : null;
+const face = existsSync(join(here, "face.json"))
+  ? JSON.parse(readFileSync(join(here, "face.json"), "utf8"))
+  : null;
 
 const THEMES = {
   dark: {
@@ -49,8 +52,54 @@ function wrap(text, maxChars) {
   return lines;
 }
 
-function svg(width, height, body, t) {
+/* Looping entrance animation, modelled on Islam-Shahat's profile cards:
+   a 13s infinite loop where element i starts at i * 0.1s, animates in
+   over ~0.6s with cubic-bezier(.2,.8,.2,1), holds visible until 90%,
+   fades out by 94.62%, then stays hidden until the loop restarts.
+   Without CSS animation support every element is simply visible. */
+const LOOP = 13; // seconds
+const pct = (sec) => ((sec / LOOP) * 100).toFixed(2);
+
+class Anim {
+  constructor() {
+    this.used = new Map(); // "variant:bucket" -> class name
+  }
+  // Wrap markup in an animated group. `at` is the stagger index
+  // (start time = at * 0.1s); fractional values are bucketed.
+  wrap(inner, variant = "fade", at = 0) {
+    const bucket = Math.max(0, Math.round(at));
+    const key = `${variant}:${bucket}`;
+    if (!this.used.has(key)) this.used.set(key, `a-${variant}-${bucket}`);
+    return `<g class="${this.used.get(key)}">${inner}</g>`;
+  }
+  css() {
+    let out = "";
+    for (const [key, cls] of this.used) {
+      const [variant, bucket] = key.split(":");
+      const start = Number(bucket) * 0.1;
+      const s = pct(start), mid = pct(start + 0.4), end = pct(start + 0.6);
+      const origin = variant === "bar" || variant === "flip" ? "left center" : "center";
+      let frames;
+      if (variant === "pop") {
+        frames = `0%,${s}%{opacity:0;transform:scale(0)}${mid}%{opacity:1;transform:scale(1.25)}${end}%,90%{opacity:1;transform:scale(1)}94.62%,100%{opacity:0;transform:scale(0)}`;
+      } else if (variant === "flip" || variant === "bar") {
+        frames = `0%,${s}%{opacity:0;transform:scaleX(0)}${end}%,90%{opacity:1;transform:scaleX(1)}94.62%,100%{opacity:0;transform:scaleX(0)}`;
+      } else if (variant === "drop") {
+        frames = `0%,${s}%{opacity:0;transform:translateY(-14px)}${end}%,90%{opacity:1;transform:translateY(0)}94.62%,100%{opacity:0;transform:translateY(-14px)}`;
+      } else {
+        frames = `0%,${s}%{opacity:0;transform:translateY(8px)}${end}%,90%{opacity:1;transform:translateY(0)}94.62%,100%{opacity:0;transform:translateY(8px)}`;
+      }
+      out += `.${cls}{animation:${cls} ${LOOP}s cubic-bezier(.2,.8,.2,1) infinite;transform-box:fill-box;transform-origin:${origin}}@keyframes ${cls}{${frames}}`;
+    }
+    out += `@media (prefers-reduced-motion:reduce){g[class^="a-"]{animation:none}}`;
+    return out;
+  }
+}
+
+function svg(width, height, body, t, anim) {
+  const style = anim ? `<style>${anim.css()}</style>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+${style}
 <rect width="${width}" height="${height}" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" fill="none" stroke="${t.line}"/>
 ${body}
@@ -71,128 +120,161 @@ const asterisk = (cx, cy, r, t) => {
   return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.text}"/>${spokes}`;
 };
 
+function faceGrid(t, a) {
+  if (!face) return "";
+  const n = face.size, size = 216, x0 = 632, y0 = 12, step = size / n;
+  const green = new Set(face.green || []);
+  let dots = "";
+  face.values.forEach((v, i) => {
+    if (v === null || v === undefined) return;
+    const cx = (x0 + (i % n) * step + step / 2).toFixed(1);
+    const cy = (y0 + Math.floor(i / n) * step + step / 2).toFixed(1);
+    const r = (1 + v * 1.1).toFixed(2);
+    const fill = green.has(i) ? t.green : t.text;
+    const opacity = green.has(i) ? 0.95 : (0.18 + v * 0.82).toFixed(2);
+    // diagonal wave: dots pop in from the top-left of the portrait
+    const at = 3 + Math.floor(((i % n) + Math.floor(i / n)) / 3);
+    dots += a.wrap(
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${opacity}"/>`,
+      "pop", at);
+  });
+  return dots;
+}
+
 function header(t) {
-  const orbit = `<ellipse cx="730" cy="118" rx="190" ry="58" fill="none" stroke="${t.muted}" stroke-opacity="0.45" transform="rotate(-16 730 118)"/>`;
-  const sparkles = [[640, 52], [812, 176], [700, 196]]
-    .map(([x, y]) => `<path d="M${x - 6} ${y}H${x + 6}M${x} ${y - 6}V${y + 6}" stroke="${t.muted}" stroke-width="1.6"/>`)
-    .join("");
+  const a = new Anim();
+  const orbit = `<ellipse cx="740" cy="120" rx="158" ry="54" fill="none" stroke="${t.muted}" stroke-opacity="0.4" transform="rotate(-16 740 120)"/>`;
   return svg(W, 248, `
-${orbit}${sparkles}${asterisk(800, 56, 26, t)}
-${label(48, 58, config.role, t)}
-<text x="46" y="138" font-family="${SANS}" font-size="72" font-weight="800" letter-spacing="-2"><tspan fill="${t.text}">${esc(config.firstName)} </tspan><tspan fill="${t.muted}">${esc(config.lastName)}</tspan></text>
-<rect x="578" y="122" width="15" height="15" fill="${t.green}"/>
-<text x="48" y="182" font-family="${SANS}" font-size="25" fill="${t.text}">${esc(config.tagline)}</text>
-<text x="48" y="220" font-family="${MONO}" font-size="13" letter-spacing="3" fill="${t.faint}">● ${esc(config.location)}   ·   ${esc(config.availability)}</text>
-<rect x="0" y="240" width="${W}" height="8" fill="${t.cream}"/>`, t);
+${a.wrap(orbit, "fade", 2)}
+${faceGrid(t, a)}
+${a.wrap(asterisk(838, 214, 17, t), "pop", 8)}
+${a.wrap(label(48, 58, config.role, t), "fade", 0)}
+${a.wrap(`<text x="46" y="138" font-family="${SANS}" font-size="72" font-weight="800" letter-spacing="-2"><tspan fill="${t.text}">${esc(config.firstName)} </tspan><tspan fill="${t.muted}">${esc(config.lastName)}</tspan></text>`, "fade", 1)}
+${a.wrap(`<rect x="578" y="122" width="15" height="15" fill="${t.green}"/>`, "pop", 3)}
+${a.wrap(`<text x="48" y="182" font-family="${SANS}" font-size="25" fill="${t.text}">${esc(config.tagline)}</text>`, "fade", 4)}
+${a.wrap(`<text x="48" y="220" font-family="${MONO}" font-size="13" letter-spacing="3" fill="${t.faint}">● ${esc(config.location)}   ·   ${esc(config.availability)}</text>`, "fade", 5)}
+${a.wrap(`<rect x="0" y="240" width="${W}" height="8" fill="${t.cream}"/>`, "bar", 6)}`, t, a);
 }
 
 function about(t) {
+  const a = new Anim();
   let y = 92;
   let rows = "";
-  for (const e of config.about) {
+  config.about.forEach((e, idx) => {
     const lines = wrap(e.text, 78);
-    rows += `<circle cx="66" cy="${y - 5}" r="5" fill="${t.green}"/>
+    let row = `<circle cx="66" cy="${y - 5}" r="5" fill="${t.green}"/>
 <text x="88" y="${y}" font-family="${MONO}" font-size="14" fill="${t.green}">${esc(e.hash)}</text>
 <text x="188" y="${y}" font-family="${MONO}" font-size="13" letter-spacing="1" fill="${t.faint}">${esc(e.date)}</text>`;
     lines.forEach((ln, i) => {
-      rows += `<text x="88" y="${y + 26 + i * 23}" font-family="${SANS}" font-size="17" fill="${t.text}">${esc(ln)}</text>`;
+      row += `<text x="88" y="${y + 26 + i * 23}" font-family="${SANS}" font-size="17" fill="${t.text}">${esc(ln)}</text>`;
     });
+    rows += a.wrap(row, "fade", idx + 1);
     y += 34 + lines.length * 23 + 22;
-  }
+  });
   const h = y - 6;
   return svg(W, h, `
-${label(48, 48, "ABOUT — GIT LOG", t)}
-<line x1="66" y1="86" x2="66" y2="${h - 42}" stroke="${t.line}" stroke-width="2"/>
-${rows}`, t);
+${a.wrap(label(48, 48, "ABOUT — GIT LOG", t), "fade", 0)}
+${a.wrap(`<line x1="66" y1="86" x2="66" y2="${h - 42}" stroke="${t.line}" stroke-width="2"/>`, "fade", 1)}
+${rows}`, t, a);
 }
 
 function stack(t) {
+  const a = new Anim();
   const chips = [];
   let x = 48, y = 84;
-  for (const item of config.stack) {
+  config.stack.forEach((item, idx) => {
     const w = item.length * 10.5 + 34;
     if (x + w > W - 48) { x = 48; y += 52; }
-    chips.push(`<rect x="${x}" y="${y}" width="${w}" height="38" fill="${t.chip}" stroke="${t.line}"/>
+    chips.push(a.wrap(`<rect x="${x}" y="${y}" width="${w}" height="38" fill="${t.chip}" stroke="${t.line}"/>
 <circle cx="${x + 17}" cy="${y + 19}" r="3.5" fill="${t.green}"/>
-<text x="${x + 29}" y="${y + 25}" font-family="${MONO}" font-size="15" fill="${t.text}">${esc(item)}</text>`);
+<text x="${x + 29}" y="${y + 25}" font-family="${MONO}" font-size="15" fill="${t.text}">${esc(item)}</text>`, "flip", idx + 1));
     x += w + 12;
-  }
+  });
   return svg(W, y + 72, `
-${label(48, 48, "STACK", t)}
-${chips.join("\n")}`, t);
+${a.wrap(label(48, 48, "STACK", t), "fade", 0)}
+${chips.join("\n")}`, t, a);
 }
 
 function stats(t) {
+  const a = new Anim();
   const w = 432, h = 208;
-  if (!data) return svg(w, h, label(32, 48, "GITHUB", t), t);
+  if (!data) return svg(w, h, a.wrap(label(32, 48, "GITHUB", t), "fade", 0), t, a);
   const cells = [
     [data.repositories, "REPOSITORIES"],
     [data.stars, "STARS EARNED"],
     [data.followers, "FOLLOWERS"],
     [data.following, "FOLLOWING"],
   ];
-  let body = label(32, 48, "GITHUB", t);
+  let body = a.wrap(label(32, 48, "GITHUB", t), "fade", 0);
   cells.forEach(([num, name], i) => {
     const cx = 32 + (i % 2) * 196;
     const cy = 96 + Math.floor(i / 2) * 72;
-    body += `<text x="${cx}" y="${cy}" font-family="${SANS}" font-size="38" font-weight="800" fill="${t.text}">${num}</text>
-<text x="${cx}" y="${cy + 24}" font-family="${MONO}" font-size="11" letter-spacing="2" fill="${t.faint}">${name}</text>`;
+    body += a.wrap(`<text x="${cx}" y="${cy}" font-family="${SANS}" font-size="38" font-weight="800" fill="${t.text}">${num}</text>
+<text x="${cx}" y="${cy + 24}" font-family="${MONO}" font-size="11" letter-spacing="2" fill="${t.faint}">${name}</text>`, "drop", i + 1);
   });
-  return svg(w, h, body, t);
+  return svg(w, h, body, t, a);
 }
 
 function languages(t) {
+  const a = new Anim();
   const w = 432, h = 208;
-  if (!data) return svg(w, h, label(32, 48, "LANGUAGES", t), t);
+  if (!data) return svg(w, h, a.wrap(label(32, 48, "LANGUAGES", t), "fade", 0), t, a);
   let y = 88;
-  let body = label(32, 48, "LANGUAGES BY REPO", t);
-  for (const lang of data.languages) {
-    const pct = Math.round((lang.repos / data.classifiedRepos) * 100);
+  let body = a.wrap(label(32, 48, "LANGUAGES BY REPO", t), "fade", 0);
+  data.languages.forEach((lang, i) => {
+    const pctv = Math.round((lang.repos / data.classifiedRepos) * 100);
     const bw = Math.max(14, (lang.repos / data.languages[0].repos) * 210);
-    body += `<text x="32" y="${y}" font-family="${MONO}" font-size="14" fill="${t.text}">${esc(lang.name)}</text>
+    body += a.wrap(`<text x="32" y="${y}" font-family="${MONO}" font-size="14" fill="${t.text}">${esc(lang.name)}</text>
 <rect x="150" y="${y - 12}" width="210" height="10" fill="${t.bar}"/>
-<rect x="150" y="${y - 12}" width="${bw.toFixed(0)}" height="10" fill="${t.green}"/>
-<text x="372" y="${y}" font-family="${MONO}" font-size="13" fill="${t.muted}">${pct}%</text>`;
+<text x="372" y="${y}" font-family="${MONO}" font-size="13" fill="${t.muted}">${pctv}%</text>`, "fade", i + 1);
+    body += a.wrap(`<rect x="150" y="${y - 12}" width="${bw.toFixed(0)}" height="10" fill="${t.green}"/>`, "bar", i + 2);
     y += 27;
-  }
-  return svg(w, h, body, t);
+  });
+  return svg(w, h, body, t, a);
 }
 
 function projectsHeading(t) {
+  const a = new Anim();
   return svg(W, 108, `
-${label(48, 46, "SELECTED WORK", t)}
-<text x="46" y="92" font-family="${SANS}" font-size="42" font-weight="800" letter-spacing="-1" fill="${t.text}">Projects</text>
-<rect x="238" y="80" width="11" height="11" fill="${t.green}"/>`, t);
+${a.wrap(label(48, 46, "SELECTED WORK", t), "fade", 0)}
+${a.wrap(`<text x="46" y="92" font-family="${SANS}" font-size="42" font-weight="800" letter-spacing="-1" fill="${t.text}">Projects</text>`, "fade", 1)}
+${a.wrap(`<rect x="238" y="80" width="11" height="11" fill="${t.green}"/>`, "pop", 2)}`, t, a);
 }
 
 function project(p, t) {
+  const a = new Anim();
   const w = 432, h = 218;
   const lines = wrap(p.description, 46).slice(0, 3);
-  let body = `
-${label(28, 42, p.label, t, 11)}
-<text x="26" y="92" font-family="${SANS}" font-size="36" font-weight="800" letter-spacing="-1" fill="${t.text}">${esc(p.name)}</text>
-<text x="${w - 40}" y="50" font-family="${SANS}" font-size="22" fill="${t.muted}">↗</text>`;
+  let desc = "";
   lines.forEach((ln, i) => {
-    body += `<text x="28" y="${122 + i * 22}" font-family="${SANS}" font-size="15.5" fill="${t.muted}">${esc(ln)}</text>`;
+    desc += `<text x="28" y="${122 + i * 22}" font-family="${SANS}" font-size="15.5" fill="${t.muted}">${esc(ln)}</text>`;
   });
-  body += `<line x1="28" y1="${h - 34}" x2="${w - 28}" y2="${h - 34}" stroke="${t.line}"/>
-<text x="28" y="${h - 12}" font-family="${MONO}" font-size="12" letter-spacing="1" fill="${t.faint}">${esc(p.tech.toUpperCase())}</text>`;
-  return svg(w, h, body, t);
+  const body = `
+${a.wrap(label(28, 42, p.label, t, 11), "fade", 0)}
+${a.wrap(`<text x="26" y="92" font-family="${SANS}" font-size="36" font-weight="800" letter-spacing="-1" fill="${t.text}">${esc(p.name)}</text>`, "fade", 1)}
+${a.wrap(`<text x="${w - 40}" y="50" font-family="${SANS}" font-size="22" fill="${t.muted}">↗</text>`, "pop", 2)}
+${a.wrap(desc, "fade", 3)}
+${a.wrap(`<line x1="28" y1="${h - 34}" x2="${w - 28}" y2="${h - 34}" stroke="${t.line}"/>
+<text x="28" y="${h - 12}" font-family="${MONO}" font-size="12" letter-spacing="1" fill="${t.faint}">${esc(p.tech.toUpperCase())}</text>`, "fade", 4)}`;
+  return svg(w, h, body, t, a);
 }
 
 function linkCard(l, t) {
+  const a = new Anim();
   const w = 432, h = 92;
   return svg(w, h, `
-${label(28, 40, l.label, t, 11)}
-<text x="28" y="72" font-family="${SANS}" font-size="19" font-weight="700" fill="${t.text}">${esc(l.value)}</text>
-<text x="${w - 40}" y="44" font-family="${SANS}" font-size="20" fill="${t.muted}">↗</text>`, t);
+${a.wrap(label(28, 40, l.label, t, 11), "fade", 0)}
+${a.wrap(`<text x="28" y="72" font-family="${SANS}" font-size="19" font-weight="700" fill="${t.text}">${esc(l.value)}</text>`, "fade", 1)}
+${a.wrap(`<text x="${w - 40}" y="44" font-family="${SANS}" font-size="20" fill="${t.muted}">↗</text>`, "pop", 2)}`, t, a);
 }
 
 function footer(t) {
+  const a = new Anim();
   return svg(W, 116, `
-<rect x="0" y="0" width="${W}" height="8" fill="${t.cream}"/>
-<text x="${W / 2}" y="62" text-anchor="middle" font-family="${SANS}" font-size="24" font-weight="700" fill="${t.text}">${esc(config.footer)}</text>
-<text x="${W / 2}" y="92" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="3" fill="${t.faint}">${esc(config.name.toUpperCase())} · ${esc(config.location)} · ${esc(config.availability)}</text>`, t);
+${a.wrap(`<rect x="0" y="0" width="${W}" height="8" fill="${t.cream}"/>`, "bar", 0)}
+${a.wrap(asterisk(W / 2, 34, 14, t), "pop", 1)}
+${a.wrap(`<text x="${W / 2}" y="76" text-anchor="middle" font-family="${SANS}" font-size="24" font-weight="700" fill="${t.text}">${esc(config.footer)}</text>`, "fade", 2)}
+${a.wrap(`<text x="${W / 2}" y="102" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="3" fill="${t.faint}">${esc(config.name.toUpperCase())} · ${esc(config.location)} · ${esc(config.availability)}</text>`, "fade", 3)}`, t, a);
 }
 
 const cards = {
