@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="108" viewBox="0 0 880 108" role="img">
+<style>.a-fade-0{animation:a-fade-0 13s cubic-bezier(.2,.8,.2,1) infinite;transform-box:fill-box;transform-origin:center}@keyframes a-fade-0{0%,0.00%{opacity:0;transform:translateY(8px)}4.62%,90%{opacity:1;transform:translateY(0)}94.62%,100%{opacity:0;transform:translateY(8px)}}.a-fade-1{animation:a-fade-1 13s cubic-bezier(.2,.8,.2,1) infinite;transform-box:fill-box;transform-origin:center}@keyframes a-fade-1{0%,0.77%{opacity:0;transform:translateY(8px)}5.38%,90%{opacity:1;transform:translateY(0)}94.62%,100%{opacity:0;transform:translateY(8px)}}.a-pop-2{animation:a-pop-2 13s cubic-bezier(.2,.8,.2,1) infinite;transform-box:fill-box;transform-origin:center}@keyframes a-pop-2{0%,1.54%{opacity:0;transform:scale(0)}4.62%{opacity:1;transform:scale(1.25)}6.15%,90%{opacity:1;transform:scale(1)}94.62%,100%{opacity:0;transform:scale(0)}}@media (prefers-reduced-motion:reduce){g[class^="a-"]{animation:none}}</style>
 <rect width="880" height="108" fill="#F4F2EC"/>
 <rect x="0.5" y="0.5" width="879" height="107" fill="none" stroke="#DDDAD0"/>
 
-<circle cx="52" cy="42" r="4" fill="#00A300"/>
-<text x="66" y="46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#55534D">SELECTED WORK</text>
-<text x="46" y="92" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#141414">Projects</text>
-<rect x="238" y="80" width="11" height="11" fill="#00A300"/>
+<g class="a-fade-0"><circle cx="52" cy="42" r="4" fill="#00A300"/>
+<text x="66" y="46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#55534D">SELECTED WORK</text></g>
+<g class="a-fade-1"><text x="46" y="92" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#141414">Projects</text></g>
+<g class="a-pop-2"><rect x="238" y="80" width="11" height="11" fill="#00A300"/></g>
 </svg>
