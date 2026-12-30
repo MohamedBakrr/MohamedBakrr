@@ -1,0 +1,32 @@
+# Copy this file to .github/workflows/profile-cards.yml to refresh the
+# profile stats cards daily. It fetches fresh numbers from the GitHub API,
+# re-renders the SVG cards, and commits any changes.
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch stats and render cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/fetch.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/data.json profile/cards
+          git diff --cached --quiet || git commit -m "Refresh profile cards"
+          git push

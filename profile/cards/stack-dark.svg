@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img">
+<rect width="880" height="260" fill="#111111"/>
+<rect x="0.5" y="0.5" width="879" height="259" fill="none" stroke="#2A2A2A"/>
+
+<circle cx="52" cy="44" r="4" fill="#00CC00"/>
+<text x="66" y="48" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#BCB9B1">STACK</text>
+<rect x="48" y="84" width="139" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="65" cy="103" r="3.5" fill="#00CC00"/>
+<text x="77" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">TypeScript</text>
+<rect x="199" y="84" width="139" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="216" cy="103" r="3.5" fill="#00CC00"/>
+<text x="228" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">JavaScript</text>
+<rect x="350" y="84" width="86.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="367" cy="103" r="3.5" fill="#00CC00"/>
+<text x="379" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">React</text>
+<rect x="448.5" y="84" width="107.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="465.5" cy="103" r="3.5" fill="#00CC00"/>
+<text x="477.5" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Next.js</text>
+<rect x="568" y="84" width="86.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="585" cy="103" r="3.5" fill="#00CC00"/>
+<text x="597" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Redux</text>
+<rect x="666.5" y="84" width="160" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="683.5" cy="103" r="3.5" fill="#00CC00"/>
+<text x="695.5" y="109" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Tailwind CSS</text>
+<rect x="48" y="136" width="107.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="65" cy="155" r="3.5" fill="#00CC00"/>
+<text x="77" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Node.js</text>
+<rect x="167.5" y="136" width="107.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="184.5" cy="155" r="3.5" fill="#00CC00"/>
+<text x="196.5" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Express</text>
+<rect x="287" y="136" width="107.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="304" cy="155" r="3.5" fill="#00CC00"/>
+<text x="316" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">MongoDB</text>
+<rect x="406.5" y="136" width="128.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="423.5" cy="155" r="3.5" fill="#00CC00"/>
+<text x="435.5" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">REST APIs</text>
+<rect x="547" y="136" width="65.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="564" cy="155" r="3.5" fill="#00CC00"/>
+<text x="576" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">C++</text>
+<rect x="624.5" y="136" width="97" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="641.5" cy="155" r="3.5" fill="#00CC00"/>
+<text x="653.5" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Python</text>
+<rect x="733.5" y="136" width="65.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="750.5" cy="155" r="3.5" fill="#00CC00"/>
+<text x="762.5" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Git</text>
+<rect x="48" y="188" width="97" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="65" cy="207" r="3.5" fill="#00CC00"/>
+<text x="77" y="213" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">GitHub</text>
+<rect x="157" y="188" width="86.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="174" cy="207" r="3.5" fill="#00CC00"/>
+<text x="186" y="213" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Figma</text>
+<rect x="255.5" y="188" width="97" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="272.5" cy="207" r="3.5" fill="#00CC00"/>
+<text x="284.5" y="213" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Vercel</text>
+<rect x="364.5" y="188" width="107.5" height="38" fill="#1C1C1C" stroke="#2A2A2A"/>
+<circle cx="381.5" cy="207" r="3.5" fill="#00CC00"/>
+<text x="393.5" y="213" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#F1F0ED">Postman</text>
+</svg>

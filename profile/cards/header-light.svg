@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="248" viewBox="0 0 880 248" role="img">
+<rect width="880" height="248" fill="#F4F2EC"/>
+<rect x="0.5" y="0.5" width="879" height="247" fill="none" stroke="#DDDAD0"/>
+
+<ellipse cx="730" cy="118" rx="190" ry="58" fill="none" stroke="#55534D" stroke-opacity="0.45" transform="rotate(-16 730 118)"/><path d="M634 52H646M640 46V58" stroke="#55534D" stroke-width="1.6"/><path d="M806 176H818M812 170V182" stroke="#55534D" stroke-width="1.6"/><path d="M694 196H706M700 190V202" stroke="#55534D" stroke-width="1.6"/><circle cx="800" cy="56" r="26" fill="#141414"/><line x1="800" y1="56" x2="800.0" y2="73.0" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/><line x1="800" y1="56" x2="814.7" y2="64.5" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/><line x1="800" y1="56" x2="785.3" y2="64.5" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/><line x1="800" y1="56" x2="785.3" y2="47.5" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/><line x1="800" y1="56" x2="800.0" y2="39.0" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/><line x1="800" y1="56" x2="814.7" y2="47.5" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/>
+<circle cx="52" cy="54" r="4" fill="#00A300"/>
+<text x="66" y="58" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#55534D">FULL STACK DEVELOPER</text>
+<text x="46" y="138" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2"><tspan fill="#141414">Mohamed </tspan><tspan fill="#55534D">Bakr</tspan></text>
+<rect x="578" y="122" width="15" height="15" fill="#00A300"/>
+<text x="48" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#141414">From interface to infrastructure.</text>
+<text x="48" y="220" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#8C8A83">● QENA, EGYPT   ·   OPEN TO INTERNSHIPS</text>
+<rect x="0" y="240" width="880" height="8" fill="#111111"/>
+</svg>

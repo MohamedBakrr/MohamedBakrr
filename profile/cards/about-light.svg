@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="494" viewBox="0 0 880 494" role="img">
+<rect width="880" height="494" fill="#F4F2EC"/>
+<rect x="0.5" y="0.5" width="879" height="493" fill="none" stroke="#DDDAD0"/>
+
+<circle cx="52" cy="44" r="4" fill="#00A300"/>
+<text x="66" y="48" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#55534D">ABOUT — GIT LOG</text>
+<line x1="66" y1="86" x2="66" y2="452" stroke="#DDDAD0" stroke-width="2"/>
+<circle cx="66" cy="87" r="5" fill="#00A300"/>
+<text x="88" y="92" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#00A300">daffa26</text>
+<text x="188" y="92" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1" fill="#8C8A83">Dec 2026</text><text x="88" y="118" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">DAFFA placed 2nd at Next Gen, Round 2 — an Arabic-first RTL platform for</text><text x="88" y="141" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">booking Nile boats and trips in Luxor &amp; Aswan.</text><circle cx="66" cy="189" r="5" fill="#00A300"/>
+<text x="88" y="194" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#00A300">teach50</text>
+<text x="188" y="194" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1" fill="#8C8A83">2026</text><text x="88" y="220" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">Teaching C++ at Support Community Qena — a 12-week Fundamentals track for 50+</text><text x="88" y="243" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">students: OOP, data structures, problem solving.</text><circle cx="66" cy="291" r="5" fill="#00A300"/>
+<text x="88" y="296" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#00A300">npm2026</text>
+<text x="188" y="296" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1" fill="#8C8A83">2026</text><text x="88" y="322" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">Published jsonDB and TaskNinja on npm — developer tools for Node.js and the</text><text x="88" y="345" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">terminal.</text><circle cx="66" cy="393" r="5" fill="#00A300"/>
+<text x="88" y="398" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#00A300">cs2028</text>
+<text x="188" y="398" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1" fill="#8C8A83">2024–2028</text><text x="88" y="424" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">Computer Science student at Qena University (GPA 3.62), building across the</text><text x="88" y="447" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#141414">MERN stack.</text>
+</svg>

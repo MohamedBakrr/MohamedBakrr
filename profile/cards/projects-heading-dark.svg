@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="108" viewBox="0 0 880 108" role="img">
+<rect width="880" height="108" fill="#111111"/>
+<rect x="0.5" y="0.5" width="879" height="107" fill="none" stroke="#2A2A2A"/>
+
+<circle cx="52" cy="42" r="4" fill="#00CC00"/>
+<text x="66" y="46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#BCB9B1">SELECTED WORK</text>
+<text x="46" y="92" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#F1F0ED">Projects</text>
+<rect x="238" y="80" width="11" height="11" fill="#00CC00"/>
+</svg>
