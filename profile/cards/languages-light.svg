@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="208" viewBox="0 0 432 208" role="img">
+<rect width="432" height="208" fill="#F4F2EC"/>
+<rect x="0.5" y="0.5" width="431" height="207" fill="none" stroke="#DDDAD0"/>
+<circle cx="36" cy="44" r="4" fill="#00A300"/>
+<text x="50" y="48" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#55534D">LANGUAGES BY REPO</text><text x="32" y="88" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#141414">JavaScript</text>
+<rect x="150" y="76" width="210" height="10" fill="#DDDAD0"/>
+<rect x="150" y="76" width="210" height="10" fill="#00A300"/>
+<text x="372" y="88" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#55534D">29%</text><text x="32" y="115" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#141414">TypeScript</text>
+<rect x="150" y="103" width="210" height="10" fill="#DDDAD0"/>
+<rect x="150" y="103" width="162" height="10" fill="#00A300"/>
+<text x="372" y="115" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#55534D">22%</text><text x="32" y="142" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#141414">C++</text>
+<rect x="150" y="130" width="210" height="10" fill="#DDDAD0"/>
+<rect x="150" y="130" width="129" height="10" fill="#00A300"/>
+<text x="372" y="142" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#55534D">18%</text><text x="32" y="169" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#141414">C</text>
+<rect x="150" y="157" width="210" height="10" fill="#DDDAD0"/>
+<rect x="150" y="157" width="65" height="10" fill="#00A300"/>
+<text x="372" y="169" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#55534D">9%</text><text x="32" y="196" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#141414">CSS</text>
+<rect x="150" y="184" width="210" height="10" fill="#DDDAD0"/>
+<rect x="150" y="184" width="48" height="10" fill="#00A300"/>
+<text x="372" y="196" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#55534D">7%</text>
+</svg>
